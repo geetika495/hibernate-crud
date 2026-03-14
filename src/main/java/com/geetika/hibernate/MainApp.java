@@ -8,7 +8,7 @@ public class MainApp {
 
         Session session = HibernateUtil.getSessionFactory().openSession();
 
-        // INSERT
+        // INSERT PRODUCTS
         session.beginTransaction();
 
         Product p1 = new Product("Laptop","Gaming Laptop",80000,5);
@@ -21,36 +21,47 @@ public class MainApp {
 
         System.out.println("Products inserted");
 
-        // READ
+
+        // READ PRODUCT
         session.beginTransaction();
 
         Product p = session.get(Product.class,1);
-        System.out.println("Product Name: " + p.getName());
-        System.out.println("Price: " + p.getPrice());
+
+        if(p != null){
+            System.out.println("Product Name: "+p.getName());
+            System.out.println("Price: "+p.getPrice());
+        }
 
         session.getTransaction().commit();
 
-        // UPDATE
+
+        // UPDATE PRODUCT
         session.beginTransaction();
 
         Product updateProduct = session.get(Product.class,1);
-        updateProduct.setPrice(75000);
 
-        session.update(updateProduct);
+        if(updateProduct != null){
+            updateProduct.setPrice(75000);
+            session.update(updateProduct);
+            System.out.println("Product updated");
+        }
 
         session.getTransaction().commit();
 
-        System.out.println("Product updated");
 
-        // DELETE
+        // DELETE PRODUCT
         session.beginTransaction();
 
         Product deleteProduct = session.get(Product.class,2);
-        session.delete(deleteProduct);
+
+        if(deleteProduct != null){
+            session.delete(deleteProduct);
+            System.out.println("Product deleted");
+        } else {
+            System.out.println("Product not found for deletion");
+        }
 
         session.getTransaction().commit();
-
-        System.out.println("Product deleted");
 
         session.close();
     }
